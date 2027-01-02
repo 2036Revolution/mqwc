@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+<title>MQWC</title>
+<link rel="icon" href="index.icon.png">
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+body{background:#2d2d2d;overflow:hidden;touch-action:none}
+#canvas{display:block}
+#canvas:focus{outline:none}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#2d2d2d}
+#bar{width:min(480px,70vw);height:12px;background:#191919}
+#fill{width:0;height:100%;background:#fff}
+#turn{display:none;position:absolute;inset:0;flex-direction:column;gap:20px;align-items:center;justify-content:center;background:#2d2d2d;color:#fff;font:20px sans-serif;text-align:center;touch-action:manipulation}
+#turn button{font:16px sans-serif;color:#fff;background:#4b5160;border:0;border-radius:4px;padding:12px 20px}
+#wrong{display:none;color:#fff;font:16px sans-serif;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="load"><div id="bar"><div id="fill"></div></div><div id="wrong"></div></div>
+<div id="turn">Turn your phone sideways to play<button>Play like this</button></div>
+<script src="index.js?7998e48da2620625"></script>
+<script>
+const C={"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": true, "fileSizes": {"index.pck": 179777996, "index.wasm": 1348312}, "focusCanvas": true, "gdextensionLibs": ["godot_luau.web.wasm"], "godotPoolSize": 4},P=[["995c798d4ef49db0946e57a0",3048602,"dglmsZ+ks25ETsURYxYND4cSivoyKc8sjrnvI6Bzsxg="],["de6bbbab13711829bbe0fd57",2406890,"1a4xVaPooxZI8wi5JRUUWUKu2NBlb1GNR84zeMrpGhk="],["fd700621d92a5a16d756f97d",1718388,"y6IYeSKUAabpE6NB6wJUp1cxxck0emAQ3QUqIuEM4zE="],["94966789374e2bdcdad0b182",2777321,"IStHVO39V4AE6qSkhjM255lz/auMGCaICKBWMGEPwA4="],["1daa42facc6f4ff7069c7267",4144879,"ec3iDeR1dqq3+aQeeAH+E6gmkoEH/4Kg2tQhXXMNC9o="],["ed27b5aec499f136be3c84ee",3430362,"4QLSv1Pjo0Hr0MVZj1oVO/S0K0x+Y5lRdIuQoCvtEKo="],["ab910f4e3ba98a03c3ca36d7",3128705,"JZXG442WqlcFodLkZ4LjQZkCyIqgySzznwlvqHsnsRU="],["91703c5b64c929cb60481ba1",3705656,"9lLrVnP15qEQW9eGrOVLF111aiFXBL5N8TozQfcbLaY="],["cd55a8c9cbc53ec034358ee1",3815719,"c1mxQwXrgpI6S0eVyuJqLOaGZKdvfm8C40kbQwLm9xw="],["6a2079f1f4c5fa4562ff2872",3307950,"ZOBmmelfo04dUsIiH44W/Y9QBs22AKkfhIfwIu4qPKg="],["cef78ca1ebc55ee42943354b",4288206,"/twW9TS+foZw0DFHGAGiB0ul7pJWrS9tr7Bcb/HJ5RE="],["989362539ceb1adc98ed56c5",4179778,"5Vy6DoJpjcwhRGzPC4bEEzA+5htXA1yncOuK6nip/n4="],["91eb124b3cfe987f11916710",3117386,"gR1GzofJdnjQ7c4x1y4N06Nj26PiqxTin18AjwteAlQ="],["e3b6205fdd57cb341e09e653",3785278,"rs5Ob68ZyWbDLKY4I0y20tUxp+n7tXKQIaTYvwAsovo="],["92517e8d279f21f96aa659c2",3968005,"nTZqgCsxW2eLRpX7oCDBqCU0sqX9VQNhXKdhhmmnAA8="],["22174baae87f013855c6f335",3412557,"SkDequYXx5R20qNiMP16yrFWfGkBELMKsaG8cZF2unM="],["71265d09519ac1883b289777",3592628,"rcME0laRednu0mSoswXqylGClydHm/HncofetkX5dAo="],["6c27039969e87fe01dfe5f70",3298125,"yH6yRc+R6iINjVlvz9Bzm8otkM+YAZX9HxuabU7d4Ug="],["3733392706b5862f272a596e",3218136,"hD4UjzcaScrCy/68Las2g/ydAdioLd6SR8hNJTd7fys="],["d345d67acce583ac28535ae7",3109870,"vndZttIH06o/95XAmMMklAWRL1BpKsnfD3/+KT6+Z/A="],["dca12a8481199728ed3bd55c",3388927,"1jYFuPcAX2YfIsv/lfFFKvB7J3aeW854tH7aSFPvm2U="],["ca54749ed114550e5888827e",3164510,"OhL8R/mpFoHDQMxKxQg1/GXXKZ/rQSUK5jDLEDI9Kkg="],["a7d18691607f9429d3df6ec5",3201286,"aW0M/BoGniqs6EeJ9J8joxOYkA+9SxQq+hRSI+0CNq4="],["08b55733d6756c7a6ad2a889",3656438,"ruUSYGfc7b+CFOmNSQMHsI7Ys2F+6ZWeS3wNIt77vAY="],["e24010cbd0b92cac8006bc31",3128044,"G3lQhB5yoYQJNs1NidKu/e4t4fDMqumt8ZuyUB0Yj8I="],["f903e9a4723a221c4b8ac67a",5377213,"ERdiD+jR5yVB3TP3UQ3NK1He2rII32Dwvyo4n8WinZ8="],["e9ec050fd64aae049c8057de",3431629,"72znxuJd3bMe/akna2GAWqXBFFlD6i7+/foFTUcoDzU="],["2041da99f04713924f6c5245",3372538,"GHApMGNYEz9Qw6TDpWHpZm7xE957Np6twpBdJRN/CRg="],["dbf27c13576cf4508343a503",2655891,"xBbCMWfQjIdN1F+wqbeMSzYKWzOOt8AIIlT9942Fyvw="],["8a5906405f183d102299b68c",10779984,"OKgnArHkO/YZa+7wEvuY49C53hJl/j7I9TVBTog4Rrk="],["d4c9bd3b3c02da84c73b47a4",8877401,"nA55gzFXK/MKQoMxfRF3p6+NwjyOqQKFMr6/zcBJzMc="],["e8a7a8be7fbaf5819d8a97f4",7609838,"5rULULPJIOHDRcN/CRWk4FHHo9femxZffm9jsZ2uKQU="],["61152ed3bd3049138c24f908",299029,"K4iWcBQl1QXJc6v0FlyXcqUlSvegnkUADcDcMllYLOw="],["f241bcc4ecc47d9a8ec4bf01",9960806,"2obSn5Zn9/aJ7MiP+wR5k7gQ2gLIICgGK7dSfia9L7c="],["ab00becd79be17ea2e62da81",7910994,"5rLojPitPuRTlrcQlMIrMlkJns0lIA8kTTofBZh+7E8="],["239ba28fec41e7992a05b7d7",7479824,"KL4BqqhPlupGqgFgeJctPirmGmPDDaTonu1IiVBqLxI="],["bba7c619546de6115f31a114",9497281,"iBEBRJBAz1LbnWU/1DrS6xdURCE348hdIGvkU5KFSg4="],["f57856042b4729bd552540d6",560469,"merstMc+1h00vZH+e8yJB0t5xgUmPVapznKPLA1eS0s="],["663e5621ecce2fddab4bab60",1052243,"AlZ6dwNRMZPGl4KjucZqDR0Cnfaeglj2ShrM7g/udT0="]],K={"computer":{"use":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32],"head":"R0RQQwQAAAAEAAAACAAAAAAAAAACAAAAcAAAAAAAAAAQyaMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","size":145818620},"phone":{"use":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,33,34,35],"head":"R0RQQwQAAAAEAAAACAAAAAAAAAACAAAAcAAAAAAAAAAQyVcIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","size":140837884}},A="hLhDAB2KSUBCXRgIQSltQSdwvQMSnYANt/K+2GLRlw8=",W={"index.side.wasm": 36, "index.wasm": 37, "godot_luau.web.wasm": 38};
+const get=window.fetch.bind(window),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const load=document.getElementById("load"),fill=document.getElementById("fill"),wrong=document.getElementById("wrong");
+// computers and phones know different kinds of pictures
+const gl=document.createElement("canvas").getContext("webgl2"),has=n=>!!(gl&&gl.getExtension(n));
+const phone=!(has("EXT_texture_compression_bptc")&&has("WEBGL_compressed_texture_s3tc"))&&has("WEBGL_compressed_texture_astc")&&has("WEBGL_compressed_texture_etc");
+if(gl&&has("WEBGL_lose_context"))gl.getExtension("WEBGL_lose_context").loseContext();
+const kind=K[phone?"phone":"computer"],mine=[...Object.values(W),...kind.use],all=mine.reduce((n,i)=>n+P[i][1],0);
+C.fileSizes["index.pck"]=kind.size;
+let got=0;const show=n=>{got+=n;fill.style.width=Math.min(100,100*got/all)+"%"};
+// what was loaded once stays in the browser
+const box=(window.caches?caches.open("mqwc"):Promise.reject()).catch(()=>null);
+const old=async n=>{try{return await(await box)?.match(n)}catch(e){}};
+const keep=async(n,r)=>{try{await(await box)?.put(n,r)}catch(e){}};
+async function piece(i){
+	const [name,size,key]=P[i],a=un(A),k=await crypto.subtle.importKey("raw",un(key).map((v,j)=>v^a[j]),"AES-CTR",false,["decrypt"]);
+	for(let t=0;;t++){
+		let n=0;
+		try{
+			let r=t?null:await old(name),b;
+			if(r){b=await r.arrayBuffer();if(b.byteLength!==size)r=null;else{n=size;show(size)}}
+			if(!r){
+				r=await get(name+".bin");if(!r.ok)throw Object.assign(new Error("HTTP "+r.status),{gone:r.status===404});
+				b=new Uint8Array(size);const s=r.body.getReader();
+				for(let x;!(x=await s.read()).done;){b.set(x.value,n);n+=x.value.length;show(x.value.length)}
+				if(n!==size)throw new Error("The download stopped");
+				await keep(name,new Response(b));
+			}
+			const z=await crypto.subtle.decrypt({name:"AES-CTR",counter:new Uint8Array(16),length:64},k,b);
+			return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+		}catch(e){show(-n);if(t>2||e.gone)throw e;await new Promise(d=>setTimeout(d,1500))}
+	}
+}
+function game(){
+	const use=kind.use,run=[];let i=0;
+	const more=()=>{while(run.length<Math.min(use.length,i+5)){const p=piece(use[run.length]);p.catch(()=>{});run.push(p)}};
+	return new Response(new ReadableStream({
+		start(c){c.enqueue(un(kind.head));more()},
+		async pull(c){if(i>=use.length)return c.close();const b=await run[i];run[i++]=null;more();c.enqueue(b)}
+	},{highWaterMark:0}));
+}
+window.fetch=(u,o)=>{const f=String(u.url||u).split("?")[0].split("/").pop();return f==="index.pck"?Promise.resolve(game()):f in W?piece(W[f]).then(b=>new Response(b,{headers:{"content-type":"application/wasm"}})):get(u,o)};
+async function clean(){try{
+	const b=await box,now=new Set(mine.map(i=>P[i][0]));
+	for(const r of await b.keys())if(!now.has(decodeURI(r.url.split("/").pop())))await b.delete(r);
+}catch(e){}}
+function bad(e){
+	// the site was updated while this page was open: open the new one, once
+	if(e&&e.gone)try{if(!sessionStorage.again){sessionStorage.again=1;return location.reload()}}catch(x){}
+	document.getElementById("bar").style.display="none";wrong.style.display="block";wrong.textContent=String(e&&e.message||e);
+}
+// right click belongs to the game, everywhere on the page: no "Save image as"
+window.addEventListener("contextmenu",e=>e.preventDefault(),true);
+// a browser stops drawing in a tab you do not look at. The game stood still there and the server threw you out. Now it goes on slowly
+const draw=window.requestAnimationFrame.bind(window),todo=new Map();let turn=0;
+const run=(n,t)=>{const f=todo.get(n);if(f){todo.delete(n);f(t)}},look=n=>draw(t=>run(n,t));
+window.requestAnimationFrame=f=>{todo.set(++turn,f);if(!document.hidden)look(turn);return turn};
+window.cancelAnimationFrame=n=>{todo.delete(n)};
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)for(const n of [...todo.keys()])look(n)});
+try{		// a normal timer is slowed down in a hidden tab, one in a worker is not. The next picture waits until the last one is finished, else a slow computer gets stuck
+	const w=new Worker(URL.createObjectURL(new Blob(["onmessage=()=>setTimeout(()=>postMessage(0),100)"])));let mark=null,since=0;
+	w.onmessage=()=>{
+		try{if(document.hidden&&todo.size){
+			const g=document.getElementById("canvas").getContext("webgl2"),now=performance.now();
+			if(!mark||g.getSyncParameter(mark,g.SYNC_STATUS)===g.SIGNALED||now-since>5000){
+				if(mark)g.deleteSync(mark);
+				for(const n of [...todo.keys()])run(n,now);
+				mark=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();since=now;
+			}
+		}}finally{w.postMessage(0)}
+	};
+	w.postMessage(0);
+}catch(e){}
+// closing the tab, reload or the back button by accident: the browser asks first
+const ask=()=>window.addEventListener("beforeunload",e=>{e.preventDefault();e.returnValue="1"});
+// a phone held upright: Roblox's app turns by itself, a website can only ask
+const turn_=document.getElementById("turn");let upright=false;
+const held=()=>{turn_.style.display=!upright&&"ontouchstart" in window&&Math.min(innerWidth,innerHeight)<=500&&innerHeight>innerWidth?"flex":"none"};
+turn_.querySelector("button").onclick=()=>{upright=true;held()};
+window.addEventListener("resize",held);held();
+const lost=Engine.getMissingFeatures({threads:false});
+if(lost.length)bad("This browser can not run MQWC: "+lost.join(", "));
+else new Engine(C).startGame({}).then(()=>{load.remove();ask();try{sessionStorage.removeItem("again")}catch(e){}clean()},bad);
+</script>
+</body>
+</html>
